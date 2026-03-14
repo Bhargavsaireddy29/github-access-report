@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Access Report</title>
+</head>
+
+<body>
+
+<h2>GitHub Access Report</h2>
+
+<form id="reportForm">
+
+<label>GitHub Username:</label>
+<input type="text" id="username"><br><br>
+
+<label>Start Date:</label>
+<input type="date" id="startDate"><br><br>
+
+<label>End Date:</label>
+<input type="date" id="endDate"><br><br>
+
+<button type="submit">Generate Report</button>
+
+</form>
+
+<h3>Result:</h3>
+<pre id="result"></pre>
+
+<script>
+
+document.getElementById("reportForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let username = document.getElementById("username").value;
+let startDate = document.getElementById("startDate").value;
+let endDate = document.getElementById("endDate").value;
+
+fetch(`/api/access-report?username=${username}&startDate=${startDate}&endDate=${endDate}`)
+.then(response => response.json())
+.then(data => {
+document.getElementById("result").textContent =
+JSON.stringify(data, null, 2);
+})
+.catch(error => {
+document.getElementById("result").textContent = "Error: " + error;
+});
+
+});
+
+</script>
+
+</body>
+</html>
